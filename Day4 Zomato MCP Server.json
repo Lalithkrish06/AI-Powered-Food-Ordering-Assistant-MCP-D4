@@ -1,0 +1,146 @@
+{
+  "name": "Day4 Zomato MCP Server",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        288,
+        176
+      ],
+      "id": "737bbc16-c487-4105-b512-d6fad062add5",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -16,
+        -128
+      ],
+      "id": "8e2411b9-2f09-4691-8f4d-64c6ca8ed4ef",
+      "name": "MCP Chat",
+      "webhookId": "a1dcc903-7e38-41a1-872a-2fcf2fb71dac"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a food ordering assistant using Zomato tools. Before placing any order, show the restaurant, items, delivery address and total, then wait for the user to confirm."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        -128
+      ],
+      "id": "0c90c775-2e0b-42f3-864b-8f923ed9d21a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://mcp-server.zomato.com/mcp",
+        "authentication": "mcpOAuth2Api",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        544,
+        96
+      ],
+      "id": "2ded7b6c-5cd8-406d-9bff-7f230914461d",
+      "name": "Zomato MCP",
+      "credentials": {
+        "mcpOAuth2Api": {
+          "id": "FyCA3XH2ttYniizB",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        80
+      ],
+      "id": "44dc92b3-dfea-4f4c-a071-3d0c05a74dd1",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zomato MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8ff271bb-0863-48d4-9c66-bd2ffd4ff634",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0f9337492051bdff649b5b3dadb5b98a32369fd49f90cefdf382d5b95b6eb9a5"
+  },
+  "nodeGroups": [],
+  "id": "g18cQOaS8r0r8TKq",
+  "tags": []
+}
